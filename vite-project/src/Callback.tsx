@@ -15,7 +15,7 @@ for(let i=0;i<TOTAL_LINES;i++){
 function Assignment2(){
     const [sentences,setSentences]=useState(ALL_WORDS);
     const [filter,setFilter]=useState("");
-    const filteredSentences=useMemo(()=>{sentences.filter(x=>x.includes(filter))},[filter,sentences]);
+    const filteredSentences=useMemo(()=>{sentences.filter(x=>x.includes(filter))},[filter,setSentences]);
     return (
         <div>
             <input type="text" onChange={(e)=>{
@@ -27,4 +27,33 @@ function Assignment2(){
 }
 
 
-export default Assignment2;
+const Assignment3=()=>{
+    const [items,SetItems]=useState([
+        {name:'choclates',value:10},
+        {name:'Chips',value:23},
+        {name:'Onions',value:48},
+        {name:'Tomato',value:64},
+    ]);
+
+    const totalValue=useMemo(()=>{
+        let totalValue=0;
+    for(let i=0;i<items.length;i++){
+        totalValue+=items[i].value;
+    }
+    return totalValue;
+},[items])
+    
+    return(
+        <>
+            <ul>
+                {items.map((item,idx)=>(
+                    <li key={idx}>{item.name}</li>
+                ))}
+            </ul>
+            <p>Total_Value={totalValue}</p>
+        </>
+    )
+
+}
+
+export default Assignment3;
